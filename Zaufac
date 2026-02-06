@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAUFAC - Premium Athletic Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray-50: #FAFAFA;
+            --gray-100: #F5F5F5;
+            --gray-200: #E5E5E5;
+            --gray-400: #A3A3A3;
+            --gray-600: #525252;
+            --gray-900: #171717;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--black);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gray-600);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.125rem;
+            cursor: pointer;
+            color: var(--black);
+            transition: color 0.2s;
+        }
+
+        .icon-btn:hover {
+            color: var(--gray-600);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 85vh;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23f5f5f5" width="1200" height="800"/><text x="50%25" y="50%25" font-family="Inter" font-size="300" font-weight="900" fill="%23000000" opacity="0.02" text-anchor="middle" dominant-baseline="middle">Z</text></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--gray-900);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--black);
+            border: 1px solid var(--black);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Section */
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+
+        /* Product Grid */
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: var(--gray-100);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .product-image::before {
+            content: 'Z';
+            position: absolute;
+            font-size: 15rem;
+            font-weight: 900;
+            color: rgba(0,0,0,0.015);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--white);
+            color: var(--black);
+            padding: 0.375rem 0.75rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            color: var(--black);
+            padding: 0.875rem;
+            text-align: center;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .quick-view {
+            transform: translateY(0);
+        }
+
+        .product-info {
+            padding: 0 0.25rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            margin-bottom: 0.375rem;
+        }
+
+        .product-name {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .product-price {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .product-colors {
+            display: flex;
+            gap: 0.375rem;
+            margin-top: 0.75rem;
+        }
+
+        .color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.15);
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            position: relative;
+            aspect-ratio: 4/5;
+            background: var(--gray-100);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feature-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-card p {
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1rem;
+        }
+
+        .feature-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .feature-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Image Banner */
+        .image-banner {
+            position: relative;
+            height: 500px;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5rem 0;
+            overflow: hidden;
+        }
+
+        .image-banner::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.4), transparent);
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            padding: 0 2rem;
+            color: var(--white);
+        }
+
+        .banner-content h2 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .banner-content p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--gray-50);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            font-size: 1rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--gray-200);
+            font-size: 0.9375rem;
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--black);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+
+        .social-btn:hover {
+            background: var(--black);
+            border-color: var(--black);
+            color: var(--white);
+        }
+
+        .footer-column h4 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--black);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8125rem;
+            color: var(--gray-600);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        Free Domestic Shipping Over $100 · 30 Day Returns
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">ZAUFAC</div>
+            <ul class="nav-menu">
+                <li><a href="#new">New Arrivals</a></li>
+                <li><a href="#women">Women</a></li>
+                <li><a href="#men">Men</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#sale">Sale</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="icon-btn" aria-label="Search">🔍</button>
+                <button class="icon-btn" aria-label="Account">👤</button>
+                <button class="icon-btn" aria-label="Cart">🛒</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-tag">Spring/Summer 2026</div>
+            <h1>Precision in Motion</h1>
+            <p>Performance layers and everyday silhouettes—designed to move with you, everywhere you go.</p>
+            <div>
+                <a href="#shop" class="btn btn-primary">Shop New Arrivals</a>
+                <a href="#learn" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Best Sellers</h2>
+            <p class="section-subtitle">Our most-loved performance essentials</p>
+        </div>
+        <div class="products-container">
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-badge">New</span>
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Training Short</div>
+                        <div class="product-name">Apex Performance Short</div>
+                        <div class="product-price">$48</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #fff; border-color: #ccc;"></div>
+                            <div class="color-dot" style="background: #4A5568;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-badge">Bestseller</span>
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Seamless Legging</div>
+                        <div class="product-name">Contour Ultra-High Rise</div>
+                        <div class="product-price">$68</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #2D3748;"></div>
+                            <div class="color-dot" style="background: #E2E8F0;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Sports Bra</div>
+                        <div class="product-name">Push Seamless Bra</div>
+                        <div class="product-price">$46</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #fff; border-color: #ccc;"></div>
+                            <div class="color-dot" style="background: #C53030;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-badge">Limited</span>
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Men's Tee</div>
+                        <div class="product-name">Essential Training Tee</div>
+                        <div class="product-price">$38</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #fff; border-color: #ccc;"></div>
+                            <div class="color-dot" style="background: #1A202C;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Jogger</div>
+                        <div class="product-name">Tech Cargo Pant</div>
+                        <div class="product-price">$64</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #4A5568;"></div>
+                            <div class="color-dot" style="background: #2F855A;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Seamless Top</div>
+                        <div class="product-name">Sculpt Long Sleeve</div>
+                        <div class="product-price">$52</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #744210;"></div>
+                            <div class="color-dot" style="background: #E2E8F0;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-badge">New</span>
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Tank Top</div>
+                        <div class="product-name">Power Performance Tank</div>
+                        <div class="product-price">$36</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #fff; border-color: #ccc;"></div>
+                            <div class="color-dot" style="background: #2B6CB0;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="quick-view">Quick Add</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Jacket</div>
+                        <div class="product-name">Sculpt Full Zip Jacket</div>
+                        <div class="product-price">$78</div>
+                        <div class="product-colors">
+                            <div class="color-dot" style="background: #000;"></div>
+                            <div class="color-dot" style="background: #fff; border-color: #ccc;"></div>
+                            <div class="color-dot" style="background: #718096;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Banner -->
+    <div class="image-banner">
+        <div class="banner-content">
+            <h2>Effortless by Design</h2>
+            <p>Soft-touch layers and relaxed silhouettes built for recovery, movement, and everyday wear.</p>
+            <a href="#" class="btn btn-primary">Explore Collection</a>
+        </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="feature-overlay">
+                    <h3>Women's Training</h3>
+                    <p>Built for performance</p>
+                    <a href="#" class="feature-link">Shop Now →</a>
+                </div>
+            </div>
+            <div class="feature-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="feature-overlay">
+                    <h3>Men's Essentials</h3>
+                    <p>Engineered comfort</p>
+                    <a href="#" class="feature-link">Shop Now →</a>
+                </div>
+            </div>
+            <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="feature-overlay">
+                    <h3>Accessories</h3>
+                    <p>Complete your look</p>
+                    <a href="#" class="feature-link">Shop Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to get special offers, free giveaways, and exclusive deals.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">ZAUFAC</div>
+                <p class="footer-description">Premium athletic wear engineered for performance. We believe in quality, precision, and the pursuit of excellence in every detail.</p>
+                <div class="social-links">
+                    <div class="social-btn">📘</div>
+                    <div class="social-btn">📷</div>
+                    <div class="social-btn">🐦</div>
+                    <div class="social-btn">▶️</div>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Women</a></li>
+                    <li><a href="#">Men</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ZAUFAC. All rights reserved.</p>
+            <p>Designed for performance.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe product cards
+        document.querySelectorAll('.product-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
